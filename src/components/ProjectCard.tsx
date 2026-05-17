@@ -11,19 +11,13 @@ interface ProjectCardProps {
 export default function ProjectCard({ project, index }: ProjectCardProps) {
   return (
     <motion.div
-      className="backdrop-blur-md bg-white/5 border border-white/20 rounded-2xl overflow-hidden cursor-pointer group"
+      className="backdrop-blur-md bg-white/5 border border-white/20 rounded-2xl overflow-hidden cursor-pointer group animate-float"
       whileHover={{
         scale: 1.03,
         y: -12,
         boxShadow: '0 25px 50px -12px rgba(139,92,246,0.4)',
       }}
-      animate={{ y: [0, -8, 0] }}
-      transition={{
-        duration: 3 + index * 0.4,
-        repeat: Infinity,
-        ease: 'easeInOut',
-        repeatType: 'loop',
-      }}
+      style={{ animationDelay: `${index * 0.4}s` }}
     >
       {/* Image area */}
       <div className="h-48 bg-gradient-to-br from-gray-800 to-gray-900 relative flex items-center justify-center">

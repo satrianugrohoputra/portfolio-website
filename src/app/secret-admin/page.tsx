@@ -9,7 +9,7 @@ export default function AdminPage() {
 
   function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
-    console.log('Admin login attempted', email)
+    // TODO: wire up Firebase Auth in a future sprint
   }
 
   return (

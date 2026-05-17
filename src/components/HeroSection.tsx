@@ -2,6 +2,7 @@
 
 import { motion } from 'framer-motion'
 import Link from 'next/link'
+import { siteConfig } from '@/config/site'
 
 const containerVariants = {
   hidden: {},
@@ -51,7 +52,7 @@ export default function HeroSection() {
           variants={itemVariants}
           className="text-5xl sm:text-7xl font-black bg-gradient-to-r from-purple-400 via-pink-400 to-cyan-400 bg-clip-text text-transparent"
         >
-          Hi, I am Alex
+          Hi, I am {siteConfig.name}
         </motion.h1>
 
         {/* Sub-heading */}
@@ -59,7 +60,7 @@ export default function HeroSection() {
           variants={itemVariants}
           className="text-2xl sm:text-3xl text-gray-300 font-light mt-4"
         >
-          Full-Stack &amp; AI Engineer
+          {siteConfig.title}
         </motion.h2>
 
         {/* Bio */}
@@ -67,9 +68,7 @@ export default function HeroSection() {
           variants={itemVariants}
           className="text-gray-400 max-w-2xl mx-auto mt-6 text-lg leading-relaxed"
         >
-          I build intelligent, full-stack applications that blend modern web
-          engineering with machine learning. Passionate about creating tools that
-          are both beautiful and genuinely useful.
+          {siteConfig.bio}
         </motion.p>
 
         {/* CTA buttons */}
@@ -84,7 +83,7 @@ export default function HeroSection() {
             View Projects
           </Link>
           <a
-            href="https://github.com/octocat"
+            href={siteConfig.githubUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="border border-white/20 hover:border-white/40 text-gray-300 hover:text-white px-8 py-3 rounded-xl font-semibold transition-all"

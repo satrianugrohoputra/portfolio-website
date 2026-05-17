@@ -11,7 +11,11 @@ export async function fetchGitHubRepos(username: string): Promise<GitHubRepo[]> 
     if (!res.ok) return [];
     const data: unknown = await res.json();
     if (!Array.isArray(data)) return [];
-    return data as GitHubRepo[];
+    return (data as unknown[]).filter(
+      (item): item is GitHubRepo =>
+        typeof (item as GitHubRepo).id === 'number' &&
+        typeof (item as GitHubRepo).html_url === 'string'
+    );
   } catch {
     return [];
   }

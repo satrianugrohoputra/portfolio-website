@@ -11,6 +11,10 @@ const firebaseConfig = {
   appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID ?? '',
 };
 
+if (!process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID) {
+  console.warn('[Firebase] Environment variables not configured — Firebase features will be unavailable.')
+}
+
 const app: FirebaseApp = !getApps().length ? initializeApp(firebaseConfig) : getApp();
 const db: Firestore = getFirestore(app);
 const auth: Auth = getAuth(app);

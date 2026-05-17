@@ -10,6 +10,9 @@ interface ChatRequestBody {
 export async function POST(req: NextRequest): Promise<NextResponse> {
   try {
     const body = (await req.json()) as ChatRequestBody
+    if (!body?.message || !Array.isArray(body?.messages)) {
+      return NextResponse.json({ error: 'Bad request: message and messages are required' }, { status: 400 })
+    }
     const reply = await sendChatMessage(body.messages, body.message)
     return NextResponse.json({ reply })
   } catch (error: unknown) {
