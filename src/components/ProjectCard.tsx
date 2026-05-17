@@ -2,7 +2,6 @@
 
 import { Project } from '@/types'
 import { motion } from 'framer-motion'
-import Link from 'next/link'
 
 interface ProjectCardProps {
   project: Project
